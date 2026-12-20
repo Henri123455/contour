@@ -3,8 +3,8 @@
 *{box-sizing:border-box}body{background:#091317;color:#effafa;font:16px/1.5 system-ui;margin:5vh auto;padding:0 5%;max-width:1250px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}strong{letter-spacing:3px;color:#75efce}small,p,footer{color:#a7bec1}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;margin:40px 0 0}p{margin:6px 0 24px}main{display:grid;grid-template-columns:1.75fr 1fr;gap:18px}section,aside{border:1px solid #284045;border-radius:22px;background:#102126;padding:24px}section{display:flex;flex-direction:column;justify-content:space-between}article{position:relative;background:radial-gradient(#174443,#081417 72%);border-radius:14px;overflow:hidden}canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;transform:scaleX(-1)}#state{position:absolute;top:12px;left:12px;background:#081417dc;padding:6px 12px;border-radius:30px;font-size:13px}button{background:#75efce;color:#09221f;border:none;font:bold 16px system-ui;padding:15px;border-radius:12px;width:100%;cursor:pointer;margin-top:16px}button:hover{background:#afffe9}h2{margin:0 0 8px}meter{display:none}i{display:block;background:#263f45;height:6px;border-radius:8px;margin:9px 0 22px;overflow:hidden}b{display:block;height:100%;background:#75efce;width:0}output{color:#75efce;font-variant-numeric:tabular-nums}input{accent-color:#75efce}footer{margin:22px 0;font-size:14px;flex-wrap:wrap}#msg{color:#ffd69c} @media(max-width:770px){main{grid-template-columns:1fr}section{padding:12px}body{margin:20px auto}}
 @media(max-width:600px){h1{font-size:28px;margin-top:12px}p{margin-bottom:12px}canvas{aspect-ratio:auto;max-height:48vh}button{min-height:48px}}section{justify-content:flex-start;align-self:start}#result{margin:0 0 16px;padding:18px;border:1px solid #75efce66;border-radius:16px;background:#082021}#result h2{font-size:clamp(23px,5vw,36px);line-height:1.25;margin:8px 0}#result p{color:#ffdcaa;margin:0 0 12px;font-size:15px}#result strong{font-size:12px}#result small{display:block}#gaze{margin-top:12px;color:#75efce}i{margin-bottom:13px}details{margin:14px 0}summary{cursor:pointer;color:#75efce}#extra{margin-top:12px}#extra .row{font-size:14px}button:disabled{opacity:.55}aside{min-width:0}#words{font-size:21px;overflow-wrap:anywhere;max-height:150px;overflow:auto;line-height:1.55;margin:6px 0;color:#ffdcaa}.controls{display:flex;gap:8px}.controls button{margin:8px 0;padding:12px 6px;font-size:14px}.secondary{background:#234247;color:white}#result{margin:12px 0;padding:14px}article canvas{max-height:42vh}#gaze{font-size:14px}#msg:empty{display:none}#result p{font-size:13px;margin:6px 0}h1{margin-top:12px}body{margin-top:18px}.game{padding:16px;background:#0a181d;border-radius:16px;margin-bottom:24px}.game strong{font-size:12px;letter-spacing:1.6px}.game h2{font-size:21px;margin:8px 0}.game p{margin:12px 0 0;font-size:14px}.game button{padding:10px;font-size:14px}#words{min-height:54px}#result{margin:0 0 8px}article canvas{max-height:37vh}#state{font-size:12px}#gaze{margin:6px 0}#list{display:block;max-height:260px;overflow:auto}#hint{color:#82e6d3}header strong{letter-spacing:2px}@media(max-width:770px){h1{font-size:24px}body>p{font-size:14px}aside{padding:14px}section{padding:9px}#words{font-size:18px}}table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;margin:15px 0}td,th{padding:9px 3px;border-bottom:1px solid #305054}td:first-child,th:first-child{text-align:left}th{color:#75efce}nav{display:flex;padding:5px;border:1px solid #335459;border-radius:17px;margin:20px 0 12px;background:#102126}nav button{margin:0}nav [aria-pressed=false]{background:transparent;color:#bfd6d8}body:not(.face) aside,.face #result,.face section details,.face #coach,body:not(.face) #gaze{display:none}body:not(.face) main{grid-template-columns:1fr}body:not(.face) section{max-width:760px;margin:auto;width:100%;min-width:0}#truth{display:block;width:100%;background:#102126;border:1px solid #578484;color:white;font:16px system-ui;padding:12px;border-radius:8px;margin-top:8px}#coach{margin:10px 0}#coach p{font-size:14px;margin:8px 0}a{color:#75efce}article canvas{max-height:40vh}#result{margin-top:0}#note{display:block}button:disabled{opacity:.5}footer{font-size:12px}</style>
 <header><strong>◎ CONTOUR</strong><small>Lokale verwerking</small></header>
-<nav aria-label="Kies een functie"><button id="lip" aria-pressed="true">Liplezen</button><button id="lie" aria-pressed="false">Liegen</button></nav><p id="intro">Spreek een korte Nederlandse zin en pauzeer even. De microfoon blijft uit.</p><main><section><article><video style="position:absolute;width:1px;height:1px;opacity:0" autoplay muted playsinline></video><canvas width="800" height="600"></canvas><span id="state" role="status">Camera uit</span></article><div class="controls"><button id="start">Start liplezen</button><button class="secondary" id="flip">Naar achtercamera</button></div><div id="msg" role="alert"></div><div id="result"><strong>NEDERLANDS · LIVE TEKST</strong><div id="words" aria-live="polite">Nog geen tekst</div><small id="hint">Houd je gezicht recht en ontspan eerst je mond.</small><p>Experimenteel · De app combineert losse woorden. (?) geeft twijfel aan. Ook andere suggesties kunnen fout zijn.</p><div class="controls"><button class="secondary" id="clear">Tekst wissen</button></div></div><details id="coach"><summary>Fout woord? Verbeter de laatste zin</summary><p>Stop na één zin. Vul in wat je zei. De app vergelijkt nieuwe bewegingen met maximaal 40 voorbeelden in dit tabblad. Bij herladen verdwijnen ze. Er worden geen beelden opgeslagen.</p><label>Wat zei je?<input id="truth" maxlength="120" autocomplete="off"></label><div class="controls"><button id="save" disabled>Voorbeeld leren</button><button class="secondary" id="forget">Voorbeelden wissen</button></div><small id="note" role="status"></small></details><div id="gaze">Selfiecamera geselecteerd</div><details><summary id="vocab"></summary><small id="list"></small></details></section>
-<aside><div class="game"><strong>GEZICHTSMETING</strong><h2 id="game">Klaar voor de scan</h2><p id="report">Kijk eerst 5 seconden ontspannen vooruit. Praat daarna minstens 5 seconden.</p><div id="stats" hidden><table><thead><tr><th>Signaal</th><th>Eerste 5 s</th><th id="after">Daarna</th></tr></thead><tbody></tbody></table><small>Blik opzij telt alleen als de ogen zichtbaar zijn. Een streepje betekent te weinig meettijd.</small></div><p>Leugen of waarheid blijft onbekend. Deze bewegingen komen bij beide voor.</p></div><h2>Bewegingen</h2><p>Geschatte beweging per signaal van 0 tot 100. Links en rechts zijn vanuit jouw perspectief.</p><div id="rows"></div><details><summary>Meer gezichtsbewegingen</summary><div id="extra"></div></details><label><input type="checkbox" checked> Meetpunten tonen</label><p id="count">Geen meting</p><small>Scan alleen met toestemming. Het model wordt via internet geladen. De app bewaart en verstuurt geen camerabeelden.</small></aside></main><footer>Blijf met één gezicht in beeld. <span>Geen microfoon · Gezichtssignalen zeggen niets over eerlijkheid.</span><span>Woordvolgorde afgeleid uit 12.289 zinnen van <a href="https://github.com/UniversalDependencies/UD_Dutch-Alpino">UD Dutch Alpino</a> · Zeman, Žabokrtský, Bouma en Van Noord. Bewerkte woordstatistieken onder <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></footer>
+<nav aria-label="Kies een functie"><button id="lip" aria-pressed="true">Liplezen</button><button id="lie" aria-pressed="false">Liegen</button></nav><p id="intro">Spreek een korte Nederlandse zin en pauzeer even. De microfoon blijft uit.</p><main><section><article><video style="position:absolute;width:1px;height:1px;opacity:0" autoplay muted playsinline></video><canvas width="800" height="600"></canvas><span id="state" role="status">Camera uit</span></article><div class="controls"><button id="start">Start liplezen</button><button class="secondary" id="flip">Naar achtercamera</button></div><div id="msg" role="alert"></div><div id="result"><strong>NEDERLANDS · LIVE TEKST</strong><div id="words" aria-live="polite">Nog geen tekst</div><small id="hint">Houd je gezicht recht en ontspan eerst je mond.</small><p>Experimenteel · (?) is een schatting. … betekent dat woorden onzeker zijn. De app kan ook hele zinnen verkeerd raden.</p><div class="controls"><button class="secondary" id="clear">Tekst wissen</button></div></div><details id="coach"><summary>Fout woord? Verbeter de laatste zin</summary><p>Stop na één zin. Vul in wat je zei. De app vergelijkt nieuwe bewegingen met maximaal 40 voorbeelden in dit tabblad. Bij herladen verdwijnen ze. Er worden geen beelden opgeslagen.</p><label>Wat zei je?<input id="truth" maxlength="120" autocomplete="off"></label><div class="controls"><button id="save" disabled>Voorbeeld leren</button><button class="secondary" id="forget">Voorbeelden wissen</button></div><small id="note" role="status"></small></details><div id="gaze">Selfiecamera geselecteerd</div><details><summary id="vocab"></summary><small id="list"></small></details></section>
+<aside><div class="game"><strong>GEZICHTSMETING</strong><h2 id="game">Klaar voor de scan</h2><p id="report">Kijk eerst 5 seconden ontspannen vooruit. Praat daarna minstens 5 seconden. Bij sterk draaien of snel bewegen pauzeert de meting.</p><div id="stats" hidden><table><thead><tr><th>Signaal</th><th>Eerste 5 s</th><th id="after">Daarna</th></tr></thead><tbody></tbody></table><small>Blik opzij telt alleen als de ogen zichtbaar zijn. Een streepje betekent te weinig meettijd.</small></div><p>Leugen of waarheid blijft onbekend. Deze bewegingen komen bij beide voor.</p></div><h2>Bewegingen</h2><p>Geschatte beweging per signaal van 0 tot 100. Links en rechts zijn vanuit jouw perspectief.</p><div id="rows"></div><details><summary>Meer gezichtsbewegingen</summary><div id="extra"></div></details><label><input type="checkbox" checked> Meetpunten tonen</label><p id="count">Geen meting</p><small>Scan alleen met toestemming. Het model wordt via internet geladen. De app bewaart en verstuurt geen camerabeelden.</small></aside></main><footer>Blijf met één gezicht in beeld. <span>Geen microfoon · Gezichtssignalen zeggen niets over eerlijkheid.</span><span>Woordvolgorde afgeleid uit 12.289 zinnen van <a href="https://github.com/UniversalDependencies/UD_Dutch-Alpino">UD Dutch Alpino</a> · Zeman, Žabokrtský, Bouma en Van Noord. Bewerkte woordstatistieken onder <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span><span>We hebben een model voor mondvormen getraind met fragmenten van <a href="https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Eva_speaking_Dutch.webm">Wikitongues</a> en <a href="https://commons.wikimedia.org/wiki/File:Krijg_je_migraine_van_chocolade.webm">Universiteit van Vlaanderen</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) en de Nederlandse ondertitels op Wikimedia Commons. De timing per klank is geschat. In een test op 9 andere fragmenten klopte geen enkele volledige zin.</span></footer>
 <script type="module">
 const $=s=>document.querySelector(s),v=$('video'),c=$('canvas'),g=c.getContext('2d'),btn=$('#start'),state=$('#state')
 const defs=[['Linkeroog dicht','eyeBlinkLeft'],['Rechteroog dicht','eyeBlinkRight'],['Ogen naar links','eyeLookOutLeft','eyeLookInRight'],['Ogen naar rechts','eyeLookInLeft','eyeLookOutRight'],['Omhoog kijken','eyeLookUpLeft','eyeLookUpRight'],['Omlaag kijken','eyeLookDownLeft','eyeLookDownRight'],['Kaak open','jawOpen'],['Wenkbrauwen omhoog','browInnerUp']]
@@ -17,7 +17,42 @@ $('#rows').innerHTML=defs.slice(0,8).map(row).join('')
 $('#extra').innerHTML=defs.slice(8).map(row).join('')
 const outs=document.querySelectorAll('output'),bars=document.querySelectorAll('b')
 let elapsed=0,previous=0,closed=false,blinks=0,side=0,openTime=0
+const mouthNet=[[0.1014607,0.0970579,0.0991601,0.9939063,0.8986549,0.3724006,0.3804666,0.1983918,0.1964901,0.0258265,0.027775,0.0094088,0.0039,0.3814801,0.4101601],[0.0620466,0.0606097,0.0600517,0.0624059,0.0623879,0.063078,0.0617898,0.0379611,0.0365846,0.0477446,0.0820844,0.0200224,0.01,0.2981484,0.3095043],[[0.0618824,-0.2132597,0.1535934,0.1950567,-0.4028152,-0.2692461,0.0283922,-0.0647466,-0.0081737,-0.1775968,0.1762106,0.1586537,0.01328,0.2315404,0.0965832,-0.1772476,0.0723465,-0.1959418,0.1813409,-0.0077247,-0.0382131,-0.1431723,0.2520664,-0.031753],[-0.0890975,-0.0714953,0.1087301,0.0760168,0.084427,0.0880971,0.4430874,-0.0830143,-0.1099289,-0.1693426,0.1223328,0.2309526,-0.0236145,-0.1738599,-0.1696803,0.1340275,0.149884,0.1135896,-0.1368401,0.0503222,0.0240534,0.0426406,0.1795657,0.0462892],[0.1390207,0.0149584,0.0584988,0.1312063,-0.3010353,-0.0666577,-0.0948361,-0.1311375,-0.0614046,0.3063666,-0.1834804,0.197974,-0.3471048,-0.0698307,0.0337623,0.120672,0.142889,0.1650862,-0.0716134,-0.0927576,0.1766909,-0.0423244,-0.2627454,-0.2335437],[-0.1895578,0.103848,0.0299347,0.1424577,-0.0884517,0.0296741,0.1262405,-0.0670956,0.0934417,-0.1389914,-0.0756721,-0.0803177,-0.2473569,0.1008973,-0.097045,0.0037462,0.0976593,0.0951774,0.1376337,-0.0208902,-0.0868252,-0.0157255,-0.3491043,-0.3004655],[-0.2721655,-0.2045153,0.0829982,-0.1879316,-0.0779778,0.2657548,-0.0766048,0.1495717,-0.1919064,-0.0439965,-0.1952095,-0.0713633,0.17292,-0.3553624,0.0892063,0.0503141,-0.1231297,-0.2956853,0.0152022,-0.1100282,0.0483708,0.0059106,0.3290644,-0.0512868],[-0.2112969,0.0373443,0.0448078,0.2783708,0.1721602,0.0743623,0.3004537,-0.2443792,-0.1351089,-0.1918917,-0.0826048,-0.2864102,0.1313949,-0.0461648,-0.3030023,-0.2093112,0.0628014,0.173755,0.4111487,0.6017707,0.0855501,-0.2047205,-0.4394583,0.0548983],[-0.1677152,-0.0849927,-0.1264631,-0.031254,0.2198275,0.0331873,-0.0343283,-0.2124567,-0.3476893,-0.1010824,-0.0127441,0.3615904,0.0276086,0.2023826,-0.1027206,-0.2440765,-0.2000339,-0.1481613,0.43843,-0.1680796,0.1732124,-0.1861673,0.1914435,0.0795429],[-0.0328661,-0.0075395,-0.1355262,0.0909659,-0.094107,-0.2522946,-0.2635752,0.0363986,0.3218128,0.0315948,-0.0275515,0.0566379,0.2694497,0.0447744,-0.0844559,0.2280272,0.0862102,0.3181147,0.0377812,-0.2505596,-0.2817348,0.3390758,0.3548535,-0.0371354],[-0.079632,0.301986,-0.2287668,-0.1849779,0.1321398,-0.0813113,-0.0011972,-0.0334801,0.0657439,0.2885321,0.015017,0.13033,-0.4224543,-0.0105814,-0.1736342,-0.2511153,-0.1835174,-0.0672332,0.188725,-0.2716344,0.0065626,-0.10135,-0.0677809,0.2062205],[0.1122569,0.2748952,-0.0333824,-0.1467786,-0.0449869,0.0523188,0.0378675,-0.2229156,0.0174021,0.048775,0.5177865,0.3862564,-0.1744665,-0.0598391,-0.3015008,-0.1219022,0.0626742,0.2467829,-0.1507265,-0.1329214,-0.4434606,-0.0350896,-0.216283,-0.1075654],[-0.1813003,-0.0201379,-0.3623905,-0.3018986,0.4385383,-0.2638445,-0.2254454,0.3797345,0.5979795,-0.2411289,-0.0766298,0.0709967,0.3558042,-0.2037528,-0.0503307,0.1594725,0.0894553,-0.0784781,-0.0281036,-0.2833328,-0.0493763,-0.0551966,0.0486289,-0.114896],[0.0961184,0.2083661,0.0322474,0.0708221,0.0104557,0.0009552,-0.1494664,0.067149,-0.0214612,0.4310455,0.3237349,0.0781915,-0.1571874,-0.2296362,0.2456969,0.054395,0.0992307,-0.3597311,0.190688,0.0931577,-0.2278379,-0.0966106,0.0541153,0.0094472],[-0.0598869,-0.0214909,-0.0526296,0.030542,0.3032562,-0.5285455,-0.0474189,0.0363818,0.0604383,-0.0763997,-0.3628862,0.0675566,0.3563655,-0.3163949,0.1782567,-0.0676927,-0.0134615,-0.2174841,-0.0690298,0.2690149,0.1197528,0.3566896,0.2433754,0.0913622],[0.3599838,0.0900782,0.1703418,-0.0647727,0.0141033,-0.142188,0.2035332,-0.2381874,0.162358,-0.037836,0.2424191,0.1547136,0.3766424,0.1505517,-0.3239633,-0.0137366,-0.2411923,-0.1080701,0.3107846,0.1313086,-0.1437587,-0.2083888,0.0072868,-0.250286],[-0.1381204,0.0637849,0.2375424,0.1229986,-0.4722159,0.0639834,0.0151792,0.0888467,0.3331392,-0.4242859,-0.1218893,0.1218523,-0.3252349,0.3038612,0.0758706,0.1743483,-0.1183512,0.1664742,0.2194577,0.0479292,0.0482335,0.0551263,-0.1768307,-0.0308425]],[-0.0007539,0.0001674,-0.0003113,0.0072437,0.0001243,-0.003792,0.000887,-0.008072,-0.0007449,-0.0002938,-0.0002892,0.0015877,-0.0029033,5.86e-05,0.0001124,0.0001858,-0.000688,0.0015241,0.0017291,-0.0001464,0.0002489,-0.0006447,4.67e-05,-0.0011568],[[0.0059769,-0.0105841,-0.0280551],[0.0040783,-0.0110486,4.36e-05],[-0.0178129,-0.0059004,0.0018419],[0.0306658,0.0011672,0.0643601],[0.0001373,-0.0093907,-0.0316619],[-0.0033542,0.0060663,-0.0482575],[0.0459743,-0.0063475,0.0183012],[0.0179458,-0.0246207,-0.0397112],[-0.0096276,-0.0227312,-0.0117524],[-0.0014767,-0.0039475,-0.0154043],[0.0004299,-0.0195016,-0.0413778],[0.0216508,-0.0128201,0.0055959],[0.0019741,-0.0197288,-0.0386611],[0.0002071,-0.0110169,-0.000706],[0.0028932,-0.0036494,0.0063665],[-0.0167263,-0.0038146,-0.0015004],[-0.0142197,-0.0206272,0.0062198],[0.0009124,-0.0112159,0.0218264],[-0.0111288,-0.0138063,0.0018499],[0.0154471,-0.0123171,-0.0024099],[-0.0243656,-0.004834,0.0190661],[-0.0306364,-0.0219494,-0.0115005],[0.0158752,0.0152936,-0.0022434],[0.012393,-0.0439365,-0.0009292]],[0.1103298,0.0287464,0.5349976]]
+let holdUntil=0,posePrev=null,skipped=false
+function steady(p,t,width,height){
+ const pt=i=>[p[i].x*width,p[i].y*height]
+ const [x,y]=pt(33),[u,vv]=pt(263),[nx,ny]=pt(1),[cx,cy]=pt(152)
+ const dx=u-x,dy=vv-y,d2=dx*dx+dy*dy
+ if(d2<900){posePrev=null;holdUntil=t+300;return false}
+ const roll=Math.atan2(dy,dx)
+ const yaw=((nx-x)*dx+(ny-y)*dy)/d2-.5
+ const pitch=((ny-y)*dx-(nx-x)*dy)/Math.max(1,(cy-y)*dx-(cx-x)*dy)
+ const pose={roll,yaw,pitch,t}
+ const last=posePrev;posePrev=pose
+ const dt=last?Math.max(.03,(t-last.t)/1000):1
+ const rapid=last&&dt<.32&&(Math.abs(yaw-last.yaw)>.016+dt*.43||Math.abs(pitch-last.pitch)>.02+dt*.42||Math.abs(roll-last.roll)>.04+dt*.95)
+ if(rapid||Math.abs(yaw)>.19||Math.abs(roll)>.34||pitch<.19||pitch>.69)holdUntil=t+350
+ return t>=holdUntil
+}
+function predictMouth(raw){
+ const [mu,sd,w,b,v,e]=mouthNet
+ const h=b.slice(),out=e.slice()
+ for(let i=0;i<raw.length;i++){
+ const z=Math.min(4,Math.max(-4,(raw[i]-mu[i])/sd[i]))
+ for(let j=0;j<h.length;j++)h[j]+=w[i][j]*z
+ }
+ for(let j=0;j<h.length;j++){
+ const z=Math.tanh(h[j])
+ for(let k=0;k<3;k++)out[k]+=v[j][k]*z
+ }
+ return out
+}
+
 function update(points=[],scores=[]){
+ skipped=!reading&&!!points.length&&!steady(points,performance.now(),c.width,c.height)
+ if(!points.length)posePrev=null
+ if(skipped){points=[];scores=[]}
+
  const ok=points.length&&scores.length
  $('#count').textContent=ok?points.length+' meetpunten · '+(scores.length-1)+' gezichtssignalen':'Geen meting'
  const map=Object.fromEntries(scores.map(x=>[x.categoryName,x.score]))
@@ -26,7 +61,7 @@ function update(points=[],scores=[]){
  if(i<8||$('details').open||!ok){outs[i].value=Number.isFinite(n)?n:'—';bars[i].style.width=(n||0)+'%'}
  return f
  })
- if(!ok){previous=0;closed=false;$('#gaze').textContent='Houd één gezicht in beeld.';return}
+ if(!ok){previous=0;closed=false;$('#gaze').textContent=skipped?'Meting gepauzeerd · Kijk rustig vooruit. Deze tijd telt niet mee.':'Houd één gezicht in beeld.';return}
  const now=performance.now(),dt=previous?Math.min(now-previous,200):0
  previous=now;elapsed+=dt
  const [l,r,left,right,up,down]=values
@@ -53,7 +88,7 @@ function chooseMode(read){
  document.body.classList.toggle('face',!read)
  $('#lip').setAttribute('aria-pressed',String(read))
  $('#lie').setAttribute('aria-pressed',String(!read))
- $('#intro').textContent=read?'Spreek een korte Nederlandse zin en pauzeer even. De microfoon blijft uit.':'Kijk 5 seconden ontspannen vooruit en praat daarna minstens 5 seconden. De scan meet bewegingen. Liegen is hiermee niet vast te stellen.'
+ $('#intro').textContent=read?'Spreek een korte Nederlandse zin en pauzeer even. De microfoon blijft uit.':'Kijk 5 seconden ontspannen vooruit en praat daarna minstens 5 seconden. Grote hoofdbewegingen tellen niet mee. Aan deze metingen kun je geen leugens herkennen.'
  $('#start').textContent=read?'Start liplezen':'Start gezichtsmeting'
 }
 $('#lip').onclick=()=>chooseMode(true)
@@ -187,9 +222,14 @@ function decode(samples){
 function suggest(samples,partial){
  if(samples.length<4||!samples.some(s=>s[0]>.06))return ''
  const [top,second]=decode(samples)
- if(!top||top.cost/samples.length>.20)return '[onduidelijk]'
+ if(!top||top.cost/samples.length>.15)return '[onduidelijk]'
  const text=top.text[0].toUpperCase()+top.text.slice(1)
- return text+(second&&second.cost-top.cost<.02?' (?)':partial?'':'.')
+ if(second&&second.cost-top.cost<.055){
+ const alt=second.text.split(' '),parts=top.text.split(' ')
+ const shared=parts.map((w,i)=>alt[i]===w?w:'…').join(' ').replace(/…( …)+/g,'…')
+ return !shared.replace(/…/g,'').trim()?'[onduidelijk]':shared+' (?)'
+ }
+ return text+(partial?'':' (?)')
 }
 
 let previewAt=0,prevShape=null
@@ -210,7 +250,7 @@ function commitSpeech(){while(buf.length&&buf.at(-1)[0]<.032&&Math.abs(buf.at(-1
  buf=[];quiet=0;previewAt=0;renderText()
 }
 function resetMouth(){base=[];buf=[];quiet=lastM=previewAt=0;prevShape=null;$('#hint').textContent='Houd je lippen even ontspannen gesloten.'}
-function readMouth(p){
+function readMouth(p,scores){
  const now=performance.now();if(now-lastM<45)return
  if(now-lastM>650)resetMouth()
  lastM=now
@@ -227,7 +267,16 @@ function readMouth(p){
  if(!buf.length&&(!motion||(a<.04&&Math.abs(w)<.075))){$('#hint').textContent='Spreek een korte zin en pauzeer even.';return}
  if(motion)quiet=0
  else if(!quiet)quiet=now
- if(!quiet||now-quiet<100)buf.push(sample)
+ if(!quiet||now-quiet<100){
+ const m=Object.fromEntries(scores.map(s=>[s.categoryName,s.score]))
+ const raw=[dist(13,14)/rest,dist(82,87)/rest,dist(312,317)/rest,1+w,h,sample[3],sample[4],dist(40,91)/rest,dist(270,321)/rest,m.jawOpen,m.mouthPucker,m.mouthFunnel,m.mouthClose,m.mouthSmileLeft,m.mouthSmileRight]
+ if(raw.every(Number.isFinite)){
+ const estimate=predictMouth(raw)
+ const adjusted=sample.slice()
+ for(let k=0;k<3;k++)adjusted[k]=sample[k]*.62+estimate[k]*.38
+ buf.push(adjusted)
+ }else buf.push(sample)
+}
  if((quiet&&now-quiet>580)||buf.length>=145){commitSpeech();return}
  if(now-previewAt>260&&buf.length>=4){
  previewAt=now;renderText(suggest(buf,true)||'[onduidelijk]')
@@ -270,7 +319,7 @@ function idle(){
 idle()
 let stream,model,run=0,active=false,last=-1
 function stop(message=''){
- commitSpeech();report();if(elapsed<10000){$('#game').textContent='Meting te kort';$('#report').textContent='Houd je gezicht minimaal 10 seconden in beeld voor een vergelijking.'}resetMouth();active=false;run++;stream?.getTracks().forEach(t=>t.stop());v.srcObject=null;last=-1;idle();update();state.textContent='Camera uit';btn.textContent=reading?'Start liplezen':'Start gezichtsmeting';$('#msg').textContent=message
+ commitSpeech();report();if(elapsed<10000){$('#game').textContent='Meting te kort';$('#report').textContent='Voor een vergelijking is 10 seconden bruikbaar beeld nodig. Pauzes tellen niet mee.'}resetMouth();active=false;run++;stream?.getTracks().forEach(t=>t.stop());v.srcObject=null;last=-1;idle();update();state.textContent='Camera uit';btn.textContent=reading?'Start liplezen':'Start gezichtsmeting';$('#msg').textContent=message
 }
 function frame(id){
  if(id!==run)return
@@ -280,8 +329,8 @@ function frame(id){
  if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight}
  let r=model.detectForVideo(v,performance.now()),p=r.faceLandmarks[0]||[]
  g.drawImage(v,0,0);update(p,r.faceBlendshapes?.[0]?.categories)
- if(reading){if(p.length)readMouth(p);else {if(buf.length)commitSpeech();resetMouth()}}
- state.textContent=p.length?(front?'Selfiecamera':'Achtercamera')+' · '+Math.floor(elapsed/1000)+' s':'Zoeken naar gezicht…'
+ if(reading){if(p.length)readMouth(p,r.faceBlendshapes?.[0]?.categories||[]);else {if(buf.length)commitSpeech();resetMouth()}}
+ state.textContent=skipped?'Pauze · Kijk vooruit':p.length?(front?'Selfiecamera':'Achtercamera')+' · '+Math.floor(elapsed/1000)+' s':'Zoeken naar gezicht…'
  if(!reading&&$('input[type=checkbox]').checked){for(const i of [468,473]){if(!p[i])continue;g.strokeStyle='#ffce76';g.lineWidth=1.5;g.beginPath();g.arc(p[i].x*c.width,p[i].y*c.height,Math.abs(p[i+1].x-p[i].x)*c.width,0,Math.PI*2);g.stroke()}g.fillStyle='#72ffdc';for(let q of p)g.fillRect(q.x*c.width,q.y*c.height,2.5,2.5)}
  }
  
@@ -290,7 +339,7 @@ function frame(id){
 }
 btn.onclick=async()=>{
  if(active)return stop();if(reading){lastClip=[];$('#save').disabled=true}
- elapsed=previous=blinks=side=openTime=0;closed=false;stages=[fresh(),fresh()];lastReport=0;report();resetMouth();active=true;let id=++run;btn.textContent='Scan stoppen';$('#msg').textContent='';state.textContent='Model laden…'
+ holdUntil=0;posePrev=null;skipped=false;elapsed=previous=blinks=side=openTime=0;closed=false;stages=[fresh(),fresh()];lastReport=0;report();resetMouth();active=true;let id=++run;btn.textContent='Scan stoppen';$('#msg').textContent='';state.textContent='Model laden…'
  try{
  if(!model){
  const url='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14'
